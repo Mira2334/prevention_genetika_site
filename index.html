@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Предупреждение наследственных заболеваний — учебный сайт</title>
+  <style>
+    :root{--accent:#5bb86f;--dark:#123;--glass:rgba(255,255,255,0.9)}
+    *{box-sizing:border-box;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial}
+    body{margin:0;min-height:100vh;background:#f0fff3;display:flex;flex-direction:column}
+    header{background:linear-gradient(180deg,var(--accent),#8cd89a);padding:18px 28px;display:flex;gap:16px;align-items:center}
+    .logo{font-weight:800;color:#fff;font-size:20px}
+    nav{margin-left:auto;display:flex;gap:12px}
+    .tab{background:rgba(255,255,255,0.16);padding:10px 16px;border-radius:28px;color:#053;cursor:pointer;font-weight:700;display:flex;gap:8px;align-items:center}
+    .tab.active{background:var(--glass);color:var(--dark);box-shadow:0 8px 22px rgba(0,0,0,0.12)}
+    main{flex:1;display:flex;align-items:stretch}
+    .pane{flex:1;padding:26px;overflow:auto;min-height:520px}
+
+    /* background images (put your images in same folder) */
+    #theory{background-image:url('theory_image.jpg..png');background-size:cover;background-position:center}
+    #tasks{background-image:url('tasks_image.jpg..png');background-size:cover;background-position:center}
+    #test{background-image:url('test_image.jpg');background-size:cover;background-position:center}
+    #homework{background:linear-gradient(180deg,#fff,#f7fff5)}
+
+    .card{background:rgba(255,255,255,0.96);backdrop-filter:blur(6px);padding:20px;border-radius:14px;max-width:1000px;margin:auto;box-shadow:0 12px 30px rgba(15,30,18,0.09)}
+    h1{margin:0 0 8px 0;color:#165}
+    p,li{color:#123;line-height:1.45}
+    ul{padding-left:18px}
+    .btn{background:var(--accent);border:none;padding:10px 16px;border-radius:10px;color:white;font-weight:700;cursor:pointer}
+    .btn.secondary{background:#4aa05b}
+
+    .task-list{display:flex;flex-direction:column;gap:10px}
+    .task{background:#fff;border-radius:8px;padding:12px;border:1px solid #e8f6ea}
+
+    .test-controls{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+    input[type=text]{padding:10px;border-radius:8px;border:1px solid #dfeee0;min-width:220px}
+    .variant{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:10px;background:rgba(0,0,0,0.06);cursor:pointer}
+    .variant.selected{outline:3px solid rgba(91,184,111,0.25)}
+    .timer{font-weight:800;color:#165}
+    .questions{margin-top:12px}
+    .question{margin:12px 0;padding:10px;border-radius:8px;background:#fbfff9;border:1px solid #e8f7ec}
+    .disabled{opacity:0.6;pointer-events:none}
+
+    #drawCanvas{border:2px dashed #dfeee0;border-radius:8px;background:#fff}
+    .tools{display:flex;gap:8px;align-items:center;margin:10px 0}
+
+    footer{padding:12px 20px;text-align:center;color:#214;opacity:0.9}
+    @media(max-width:880px){.card{padding:14px;margin:12px}nav{display:flex;flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Предупреждение наследственных заболеваний</div>
+    <nav>
+      <div class="tab active" data-target="theory">Теория</div>
+      <div class="tab" data-target="tasks">Задания</div>
+      <div class="tab" data-target="test">Тест</div>
+      <div class="tab" data-target="homework">Домашнее задание</div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="theory" class="pane">
+      <div class="card">
+        <h1>Предупреждение наследственных заболеваний — основные понятия</h1>
+        <p>Наследственные заболевания – это болезни, вызванные изменениями в генах или хромосомах, которые передаются от родителей к детям. Они могут быть:</p>
+        <ul>
+          <li><strong>Моногенными</strong> (зависимыми от одного гена, например альбинизм, фенилкетонурия).</li>
+          <li><strong>Хромосомными</strong> (связаны с изменением числа или строения хромосом, например синдром Дауна).</li>
+          <li><strong>Многофакторными</strong> (возникают при совместном действии наследственных и внешних факторов: диабет, гипертония).</li>
+        </ul>
+
+        <h2>Методы предупреждения</h2>
+        <ol>
+          <li><strong>Медико-генетическое консультирование</strong><br>— будущие родители проходят консультацию у врача-генетика; анализируется родословная семьи; определяется вероятность рождения ребёнка с наследственным заболеванием.</li>
+          <li><strong>Пренатальная диагностика</strong><br>— УЗИ, биохимические тесты крови; амниоцентез; хорионбиопсия.</li>
+          <li><strong>Молекулярно-генетические методы</strong><br>— исследование ДНК для выявления дефектных генов.</li>
+          <li><strong>Профилактика</strong><br>— здоровый образ жизни родителей до и во время беременности; избегание факторов риска (алкоголь, курение, радиация, инфекции).</li>
+        </ol>
+
+        <hr>
+        <h2>Составление генеалогического древа</h2>
+        <p>Генеалогическое древо (родословная) – это схема, которая показывает наследование признаков или заболеваний в семье.</p>
+        <h3>Правила составления</h3>
+        <ul>
+          <li><strong>Символы</strong>: квадрат — мужчина; круг — женщина; закрашенные фигуры — люди с заболеванием; полузакрашенные — носители; горизонтальная линия — брак; вертикальная линия — дети.</li>
+          <li><strong>Поколения</strong>: располагаются по горизонтали; нумеруются римскими цифрами (I, II, III); внутри поколения дети — арабскими цифрами (1,2,3).</li>
+          <li><strong>Анализ родословной</strong>: определяют тип наследования — аутосомно-доминантный, аутосомно-рецессивный, сцепленный с Х-хромосомой.</li>
+        </ul>
+
+        <p style="margin-top:12px">✨ <em>История «Генетическая загадка моей семьи» — небольшая книжка для любопытных.</em> 👉 <a href="https://g.co/gemini/share/0327753652be" target="_blank">Перейти к истории</a></p>
+      </div>
+    </section>
+
+    <section id="tasks" class="pane" style="display:none">
+      <div class="card">
+        <h1>Задания</h1>
+        <p>Выполни задания. После нажатия <strong>Проверить ответы</strong> появятся правильные ответы — до этого ученик их не видит.</p>
+
+        <h3>Задание 1 — Верно или неверно:</h3>
+        <div class="task-list" id="task1-list"></div>
+        <button class="btn" id="check-task1">Проверить ответы</button>
+        <div id="task1-result" style="margin-top:8px"></div>
+
+        <hr>
+        <h3>Задание 2 — Практическая задача (нарисуй родословную)</h3>
+        <p>У семьи родились три ребёнка. Родословная показывает: отец здоров, мать здорова. Из трёх детей один сын болен, двое других — здоровы. У больного сына в следующем поколении один здоровый ребёнок и одна больная дочь.</p>
+        <p>1) Нарисуй схему (квадраты/круги, закрась больного). 2) Какой тип наследования можно предположить? 3) Почему заболевание не проявилось у родителей, но появилось у ребёнка?</p>
+        <p><em>После выполнения — нажми кнопку «Показать правильный ответ/подсказку»</em></p>
+        <button class="btn secondary" id="show-task2">Показать правильный ответ/подсказку</button>
+        <div id="task2-result" style="margin-top:8px"></div>
+
+        <hr>
+        <h3>Задание 3 — Вопросы краткие:</h3>
+        <ol>
+          <li>Что означает закрашенный символ в родословной? <input id="a1"></li>
+          <li>Как обозначается мужчина в схеме? <input id="a2"></li>
+          <li>Какой метод применяется во время беременности для диагностики? <input id="a3"></li>
+        </ol>
+        <button class="btn" id="check-task3">Проверить</button>
+        <div id="task3-result" style="margin-top:8px"></div>
+
+      </div>
+    </section>
+
+    <section id="test" class="pane" style="display:none">
+      <div class="card">
+        <h1>Тест — предупреждение наследственных заболеваний</h1>
+        <p><strong>Правило:</strong> выбери вариант (1 или 2), введи своё имя и нажми <em>Начать тест</em>. На выполнение — 3 минуты. По истечении времени ответы блокируются. После завершения теста повторный проход недоступен.</p>
+
+        <div class="test-controls">
+          <div class="variant" data-variant="1">Вариант 1</div>
+          <div class="variant" data-variant="2">Вариант 2</div>
+          <input type="text" id="student-name" placeholder="Имя:" />
+          <button class="btn" id="start-test">Начать тест</button>
+          <div class="timer" id="timer">03:00</div>
+        </div>
+
+        <div id="test-area" class="questions disabled"></div>
+        <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+          <button class="btn secondary" id="submit-test">Завершить и проверить</button>
+          <div id="test-result"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="homework" class="pane" style="display:none">
+      <div class="card">
+        <h1>Домашнее задание</h1>
+        <p>Нарисуй небольшое генеалогическое древо (2–3 поколения) и покажи, как могло бы наследоваться выбранное заболевание.</p>
+        <div class="tools">
+          <label>Толщина: <input id="thick" type="range" min="1" max="8" value="2"></label>
+          <button class="btn" id="clear">Очистить</button>
+          <button class="btn secondary" id="save">Сохранить рисунок</button>
+        </div>
+        <canvas id="drawCanvas" width="900" height="380"></canvas>
+        <p style="margin-top:10px">Сохрани рисунок и подпиши поколения (I, II, III) и номера детей (1,2,3).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Размести файлы изображений в той же папке: <code>theory_image.jpg..png</code>, <code>tasks_image.jpg..png</code>, <code>test_image.jpg</code></footer>
+
+  <script>
+    // tab logic
+    const tabs = document.querySelectorAll('.tab');
+    const panes = {theory:document.getElementById('theory'),tasks:document.getElementById('tasks'),test:document.getElementById('test'),homework:document.getElementById('homework')};
+    tabs.forEach(t=>t.addEventListener('click',()=>{
+      tabs.forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+      for(const k in panes) panes[k].style.display='none';
+      panes[t.dataset.target].style.display='block';
+      testTabUpdateState();
+    }));
+
+    // TASK 1 statements and correct answers
+    const task1Statements = [
+      'Квадрат в генеалогическом древе обозначает мужчину.',
+      'Закрашенный символ в родословной означает человека без заболевания.',
+      'Медико-генетическое консультирование помогает выявить риск наследственных заболеваний.',
+      'Пренатальная диагностика проводится во время беременности.',
+      'Синдром Дауна относится к хромосомным заболеваниям.',
+      'Если заболевание проявляется только у мужчин, оно всегда аутосомное.',
+      'Каждое поколение в родословной обозначается римскими цифрами (I, II, III).',
+      'Аутосомно-рецессивные заболевания могут «пропускать» поколения.',
+      'В здоровой семье никогда не рождаются дети с наследственными болезнями.',
+      'Генеалогическое древо помогает определить тип наследования признака или болезни.'
+    ];
+    const task1Correct = [true,false,true,true,true,false,true,true,false,true];
+    const task1List = document.getElementById('task1-list');
+    task1Statements.forEach((s,i)=>{
+      const div = document.createElement('div'); div.className='task';
+      div.innerHTML = `<label><input type='radio' name='t1_${i}' value='true'> Верно</label> <label style='margin-left:12px'><input type='radio' name='t1_${i}' value='false'> Неверно</label><div style='margin-top:6px'>${i+1}. ${s}</div>`;
+      task1List.appendChild(div);
+    });
+    document.getElementById('check-task1').addEventListener('click',()=>{
+      let ok=true,score=0;
+      task1Statements.forEach((s,i)=>{
+        const radios = document.getElementsByName('t1_'+i);
+        let chosen = null; for(const r of radios) if(r.checked) chosen = r.value==='true';
+        if(chosen===null) ok=false; else if(chosen===task1Correct[i]) score++;
+      });
+      if(!ok){ alert('Пожалуйста, ответьте на все вопросы задания 1.'); return; }
+      document.getElementById('task1-result').innerHTML = `Правильных ответов: ${score} из ${task1Statements.length}.`;
+      task1Statements.forEach((s,i)=>{
+        const radios = document.getElementsByName('t1_'+i);
+        radios.forEach(r=>{ r.disabled=true; if((r.value==='true')===task1Correct[i]) r.parentElement.style.background='#e6ffee'; if(r.checked && (r.value==='true')!==task1Correct[i]) r.parentElement.style.background='#ffe6e6'; });
+      });
+    });
+
+    // Task2 reveal
+    document.getElementById('show-task2').addEventListener('click',()=>{
+      document.getElementById('task2-result').innerHTML = '<strong>Подсказка/ответ:</strong> Ситуация похожа на аутосомно-рецессивное наследование — родители могут быть носителями (полузакрашенные), заболевание проявилось у ребёнка при встрече двух носителей. Родословную можно нарисовать: I: родители (квадрат незакрашенный, круг незакрашенный, соединённые), II: три ребёнка (один квадрат закрашен), III: у больного — двое детей (одна дочь закрашена, один здоров).';
+    });
+
+    // Task3
+    document.getElementById('check-task3').addEventListener('click',()=>{
+      const a1 = document.getElementById('a1').value.trim().toLowerCase();
+      const a2 = document.getElementById('a2').value.trim().toLowerCase();
+      const a3 = document.getElementById('a3').value.trim().toLowerCase();
+      let score=0;
+      if(a1.includes('бол')||a1.includes('заб')) score++;
+      if(a2.includes('муж')||a2.includes('квад')) score++;
+      if(a3.includes('пренат')||a3.includes('амнио')||a3.includes('узи')) score++;
+      document.getElementById('task3-result').innerText = `Примерно правильных: ${score} из 3.`;
+      ['a1','a2','a3'].forEach(id=>document.getElementById(id).disabled=true);
+    });
+
+    // TEST questions
+    const variantsEls = document.querySelectorAll('.variant'); let selectedVariant=null;
+    variantsEls.forEach(v=>v.addEventListener('click',()=>{variantsEls.forEach(x=>x.classList.remove('selected'));v.classList.add('selected');selectedVariant=v.dataset.variant;}));
+
+    const qVar1 = [
+      {q:'Наука, изучающая наследственность и изменчивость у человека:',opts:['Цитология','Генетика','Анатомия','Физиология'],a:1},
+      {q:'Какой метод основан на составлении и анализе родословных?',opts:['Близнецовый','Генеалогический','Биохимический','Цитогенетический'],a:1},
+      {q:'Какой метод применяют для изучения влияния наследственности и среды?',opts:['Цитогенетический','Близнецовый','Молекулярный','Популяционный'],a:1},
+      {q:'Что обозначает закрашенный символ в родословной?',opts:['Носитель','Больной','Умерший','Женат/замужем'],a:1},
+      {q:'Какой метод помогает выявить наследственные болезни до рождения ребёнка?',opts:['Физиотерапия','Пренатальная диагностика','Вакцинация','Диета'],a:1},
+      {q:'Если заболевание может «пропускать» поколения, это обычно...',opts:['Аутосомно-доминантное','Аутосомно-рецессивное','Сцеплено с Y','Инфекционное'],a:1},
+      {q:'Как обозначается мужчина в родословной?',opts:['Круг','Квадрат','Ромб','Треугольник'],a:1},
+      {q:'Что означает полузакрашенный символ?',opts:['Болен','Носитель','Здоров','Умер'],a:1},
+      {q:'Синдром Дауна относится к:',opts:['Многофакторным','Хромосомным','Моногенным','Инфекционным'],a:1},
+      {q:'Главная профилактика наследственных заболеваний — это:',opts:['Вакцинация','Здоровый образ жизни и консультация генетика','Антибиотики','Физические упражнения'],a:1}
+    ];
+
+    const qVar2 = [
+      {q:'Что такое генеалогическое древо?',opts:['Календарь семьи','Схема наследования признаков','Таблица с именами','Список профессий'],a:1},
+      {q:'Каким символом обозначают мужчину в родословной?',opts:['Круг','Квадрат','Треугольник','Ромб'],a:1},
+      {q:'Какой метод применяют во время беременности для выявления наследственных болезней?',opts:['ЛФК','Амниоцентез','Вакцинация','Закаливание'],a:1},
+      {q:'Какой тип наследования может «пропускать» поколения?',opts:['Аутосомно-доминантный','Аутосомно-рецессивный','Сцепленный с Х','Полигенный'],a:1},
+      {q:'Полузакрашенный символ в родословной означает:',opts:['Человек болен','Человек здоров','Носитель','Человек умер'],a:2},
+      {q:'Пример моногенного заболевания:',opts:['Альбинизм','Синдром Дауна','Грипп','Диабет II типа'],a:0},
+      {q:'Если у здоровых родителей родился больной ребёнок, вероятно...',opts:['Аутосомно-доминантное','Аутосомно-рецессивное','Сцепленное с Х','Хромосомное'],a:1},
+      {q:'Какой метод относится к профилактике наследственных заболеваний?',opts:['Медико-генетическое консультирование','Прогулки','Массаж','Физиотерапия'],a:0},
+      {q:'Синдром Дауна возникает в результате:',opts:['Повреждения гена','Тройной копии 21-й хромосомы','Недостатка витаминов','Вирусной инфекции'],a:1},
+      {q:'Как обозначаются поколения в родословной?',opts:['Арабскими цифрами','Римскими цифрами','Буквами','Цветами'],a:1}
+    ];
+
+    const testArea = document.getElementById('test-area'); const timerEl = document.getElementById('timer');
+    let timerInterval=null,timeLeft=180,testStarted=false,testCompleted=false;
+    if(localStorage.getItem('prevention_test_completed')) testCompleted=true;
+
+    function renderQuestions(){ testArea.innerHTML=''; const qlist = selectedVariant==='2'?qVar2:qVar1; qlist.forEach((qq,idx)=>{
+      const div=document.createElement('div'); div.className='question'; let html=`<div><strong>${idx+1}. ${qq.q}</strong></div>`;
+      qq.opts.forEach((opt,i)=>{ html += `<label style='display:block;margin-top:6px'><input type='radio' name='q${idx}' value='${i}'> ${String.fromCharCode(97+i)}) ${opt}</label>`; });
+      div.innerHTML=html; testArea.appendChild(div);
+    }); }
+
+    function startTimer(){ timeLeft=180; updateTimer(); timerInterval=setInterval(()=>{ timeLeft--; updateTimer(); if(timeLeft<=0){ clearInterval(timerInterval); finishTest(true);} },1000);} function updateTimer(){ const m=String(Math.floor(timeLeft/60)).padStart(2,'0'); const s=String(timeLeft%60).padStart(2,'0'); timerEl.innerText=`${m}:${s}`; }
+
+    document.getElementById('start-test').addEventListener('click',()=>{
+      if(testCompleted){ alert('Тест уже пройден — повторный проход недоступен.'); return; }
+      const name=document.getElementById('student-name').value.trim(); if(!selectedVariant){ alert('Выберите вариант теста.'); return; } if(!name){ alert('Введите имя.'); return; }
+      testStarted=true; testArea.classList.remove('disabled'); renderQuestions(); localStorage.setItem('prevention_test_in_progress',JSON.stringify({variant:selectedVariant,name,started:Date.now()})); startTimer(); document.getElementById('student-name').disabled=true; document.getElementById('start-test').disabled=true;
+    });
+
+    function finishTest(timeOut=false){ const qlist = selectedVariant==='2'?qVar2:qVar1; let score=0; qlist.forEach((qq,idx)=>{ const r=document.querySelector(`input[name='q${idx}']:checked`); if(r && parseInt(r.value,10)===qq.a) score++; }); testCompleted=true; testStarted=false; document.querySelectorAll('#test-area input').forEach(i=>i.disabled=true); document.getElementById('submit-test').disabled=true; localStorage.setItem('prevention_test_completed',JSON.stringify({variant:selectedVariant,score,when:Date.now()})); localStorage.removeItem('prevention_test_in_progress'); document.getElementById('test-result').innerHTML=`Результат: ${score} / ${qlist.length}. ${timeOut?'<em>Время вышло.</em>':''}`; if(timerInterval) clearInterval(timerInterval); }
+
+    document.getElementById('submit-test').addEventListener('click',()=>{ if(!testStarted){ alert('Сначала нажмите "Начать тест".'); return; } if(confirm('Завершить тест и отправить ответы?')) finishTest(false); });
+
+    function testTabUpdateState(){ if(localStorage.getItem('prevention_test_completed')){ const data=JSON.parse(localStorage.getItem('prevention_test_completed')); document.getElementById('test-result').innerHTML=`Тест уже пройден ранее. Результат: ${data.score} баллов.`; document.getElementById('test-area').classList.add('disabled'); document.getElementById('student-name').disabled=true; document.getElementById('start-test').disabled=true; document.getElementById('submit-test').disabled=true; } else if(localStorage.getItem('prevention_test_in_progress')){ const info=JSON.parse(localStorage.getItem('prevention_test_in_progress')); selectedVariant=info.variant; variantsEls.forEach(v=>{ if(v.dataset.variant===selectedVariant) v.classList.add('selected'); else v.classList.remove('selected'); }); renderQuestions(); document.querySelectorAll('#test-area input').forEach(i=>i.disabled=true); document.getElementById('student-name').value=info.name; document.getElementById('student-name').disabled=true; document.getElementById('start-test').disabled=true; document.getElementById('submit-test').disabled=true; document.getElementById('test-result').innerText='Тест начат — изменения заблокированы.'; } else { document.getElementById('test-area').classList.add('disabled'); document.getElementById('student-name').disabled=false; document.getElementById('start-test').disabled=false; document.getElementById('submit-test').disabled=false; } }
+    testTabUpdateState();
+    window.addEventListener('beforeunload',()=>{ if(testStarted){ localStorage.setItem('prevention_test_completed',JSON.stringify({variant:selectedVariant,score:0,when:Date.now()})); localStorage.removeItem('prevention_test_in_progress'); } });
+
+    // Drawing
+    const canvas=document.getElementById('drawCanvas'); const ctx=canvas.getContext('2d'); let drawing=false,last={x:0,y:0}; function setStroke(){ ctx.lineWidth=document.getElementById('thick').value; ctx.lineCap='round'; ctx.strokeStyle='#0b6'; } setStroke(); document.getElementById('thick').addEventListener('input',setStroke);
+    canvas.addEventListener('mousedown',e=>{ drawing=true; last={x:e.offsetX,y:e.offsetY}; }); canvas.addEventListener('mousemove',e=>{ if(!drawing) return; ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(e.offsetX,e.offsetY); ctx.stroke(); last={x:e.offsetX,y:e.offsetY}; }); canvas.addEventListener('mouseup',()=>drawing=false); canvas.addEventListener('mouseleave',()=>drawing=false);
+    document.getElementById('clear').addEventListener('click',()=>{ ctx.clearRect(0,0,canvas.width,canvas.height); drawTemplate(); }); document.getElementById('save').addEventListener('click',()=>{ const data=canvas.toDataURL(); const a=document.createElement('a'); a.href=data; a.download='pedigree_homework.png'; a.click(); });
+    function drawTemplate(){ ctx.save(); ctx.globalAlpha=0.12; ctx.strokeStyle='#0a5'; ctx.lineWidth=2; ctx.strokeRect(30,40,120,40); ctx.strokeRect(180,40,120,40); ctx.strokeRect(120,140,120,40); ctx.restore(); }
+    drawTemplate();
+  </script>
+</body>
+</html>
